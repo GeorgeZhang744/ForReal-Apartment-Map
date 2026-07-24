@@ -24,10 +24,6 @@ DB_PASSWORD = os.getenv('DB_PASSWORD')
 DB_HOST = os.getenv('DB_HOST')
 DB_PORT = os.getenv('DB_PORT')
 
-print(f"BASE_DIR: {BASE_DIR}")
-print(f"Looking for .env at: {BASE_DIR / '.env'}")
-print(f".env exists: {(BASE_DIR / '.env').exists()}")
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
