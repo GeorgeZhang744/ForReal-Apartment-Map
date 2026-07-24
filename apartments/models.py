@@ -8,7 +8,7 @@ class Property(models.Model):
   lat = models.FloatField()
   lon = models.FloatField()
   created_at = models.DateTimeField(auto_now_add=True)
-  
+
   class Meta:
     indexes = [
       models.Index(fields=['lat', 'lon']),
@@ -21,7 +21,7 @@ class Unit(models.Model):
   property = models.ForeignKey(Property, on_delete=models.CASCADE, related_name='units')
   unit_number = models.CharField(max_length=10)
   bedrooms = models.IntegerField()
-  bathrooms = models.FloatField()
+  bathrooms = models.IntegerField()
   square_feet = models.IntegerField()
   rent = models.DecimalField(max_digits=10, decimal_places=2)
   available = models.BooleanField(default=True)
