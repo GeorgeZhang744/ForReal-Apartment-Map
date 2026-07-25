@@ -1,4 +1,4 @@
-import { useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import { useMap, useMapEvents } from "react-leaflet";
 import type { LatLngBounds } from "leaflet";
 import type { BoundingBox } from "../types/apartments";
@@ -30,6 +30,10 @@ function ViewportUpdater({ onBoundsChange }: ViewportUpdaterProps) {
     },
     [onBoundsChange],
   );
+
+  useEffect(() => {
+    onBoundsChange(boundsToBoundingBox(map.getBounds()));
+  }, [map, onBoundsChange]);
 
   useMapEvents({
     moveend: () => scheduleUpdate(map.getBounds()),
