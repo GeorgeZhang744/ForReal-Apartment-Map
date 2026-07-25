@@ -18,5 +18,5 @@ export function useUserLocation() {
     );
   }, []);
 
-  return [userLocation, isUserLocationFound];
+  return { userLocation, isUserLocationFound };
 }
