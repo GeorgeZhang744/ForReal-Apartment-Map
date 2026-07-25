@@ -2,9 +2,17 @@ import type { PropertyListItem, PropertyDetail, BoundingBox } from "../types/apa
 
 const URL = "http://localhost:8000/api/properties/";
 
-async function fetchPropertiesList(boundingBox: BoundingBox): Promise<PropertyListItem[] | null> {
-  const { minLat: min_lat, maxLat: max_lat, minLon: min_lon, maxLon: max_lon } = boundingBox;
-  const response = await fetch(`${URL}?min_lat=${min_lat}&max_lat=${max_lat}&min_lon=${min_lon}&max_lon=${max_lon}`);
+async function fetchPropertiesList(boundingBox: BoundingBox, search?: string): Promise<PropertyListItem[] | null> {
+  const { minLat, maxLat, minLon, maxLon } = boundingBox;
+  const params = new URLSearchParams({
+    min_lat: String(minLat),
+    max_lat: String(maxLat),
+    min_lon: String(minLon),
+    max_lon: String(maxLon),
+  });
+  if (search) params.set("search", search);
+
+  const response = await fetch(`${URL}?${params.toString()}`);
   const data = await response.json();
   return data;
 }
