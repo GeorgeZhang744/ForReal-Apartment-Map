@@ -43,7 +43,7 @@ const UnitPopup = ({ propertyId }: UnitPopupProps) => {
 
   return (
     <div className="w-64 text-sm">
-      <h2 className=" text-gray-900">{property.address}</h2>
+      <h2 className="text-gray-900">{property.address}</h2>
       <p className="text-gray-500 mb-2">
         {property.city}, {property.state} {property.zip_code}
       </p>

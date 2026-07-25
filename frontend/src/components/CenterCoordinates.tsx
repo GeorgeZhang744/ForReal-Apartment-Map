@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMapEvents } from "react-leaflet";
 
+// Display the current map center coordinates
 function CenterCoordinates() {
   const map = useMapEvents({
     move: () => setCenter([map.getCenter().lat, map.getCenter().lng]),
