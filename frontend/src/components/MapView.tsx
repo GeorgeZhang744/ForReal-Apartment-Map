@@ -14,8 +14,7 @@ import { useUserLocation } from "../hooks/useUserLocation";
 import { useProperties } from "../hooks/useProperties";
 import type { PropertyListItem, BoundingBox } from "../types/apartments";
 
-// Use the MA center point as default center of the map if the user refuses to share location
-const DEFAULT_MA_CENTER: [number, number] = [42.37, -71.95];
+const DEFAULT_MAP_CENTER: [number, number] = [42.3601, -71.0589];
 
 const MapView = () => {
   const { userLocation, isUserLocationFound } = useUserLocation(); // Used for locating the user's location as the initial center of the map
@@ -35,7 +34,7 @@ const MapView = () => {
 
       <TruncationBanner shown={properties.length} total={total} />
 
-      <MapContainer center={userLocation ?? DEFAULT_MA_CENTER} zoom={13} className="h-screen w-full">
+      <MapContainer center={userLocation ?? DEFAULT_MAP_CENTER} zoom={13} className="h-screen w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
