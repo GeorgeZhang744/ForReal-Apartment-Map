@@ -7,8 +7,10 @@ import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css";
 
 import SearchBar from "./SearchBar";
 import UnitPopup from "./UnitPopup";
-import type { PropertyListItem, BoundingBox } from "../types/apartments";
+import CenterCoordinates from "./CenterCoordinates";
 import { fetchPropertiesList } from "../api/apartments";
+
+import type { PropertyListItem, BoundingBox } from "../types/apartments";
 import type { LatLngBounds } from "leaflet";
 
 const MapView = () => {
@@ -16,6 +18,7 @@ const MapView = () => {
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null); // Used for locating the initial center of the map
   const [properties, setProperties] = useState<PropertyListItem[] | null>([]);
   const [boundingBox, setBoundingBox] = useState<BoundingBox | null>(null);
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
   // Obtain user location
   useEffect(() => {
@@ -28,37 +31,43 @@ const MapView = () => {
   // Fetch the properties within current bounding box
   useEffect(() => {
     const fetchProperties = async () => {
-      if (!boundingBox) return; 
+      if (!boundingBox) return;
 
       try {
-        const data = await fetchPropertiesList(boundingBox);
-        setProperties(data); 
+        const data = await fetchPropertiesList(boundingBox, searchQuery);
+        setProperties(data);
       } catch (error) {
         console.error("Error fetching properties:", error);
       }
     };
 
     fetchProperties();
-  }, [boundingBox]);
+  }, [boundingBox, searchQuery]);
 
   return (
-    <MapContainer center={defaultMACenter} zoom={13} className="h-screen w-full">
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <MarkerClusterGroup chunkedLoading>
-        {properties?.map((property: PropertyListItem) => (
-          <Marker key={property.id} position={[property.lat, property.lon]}>
-            <Popup maxWidth={280} maxHeight={320}>
-              <UnitPopup propertyId={property.id} />
-            </Popup>
-          </Marker>
-        ))}
-      </MarkerClusterGroup>
-      <RecenterOnLocate center={userLocation} />
-      <ViewportUpdater onBoundsChange={setBoundingBox}/>
-    </MapContainer>
+    <div className="relative h-screen w-full">
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-1000">
+        <SearchBar onQueryChange={setSearchQuery} />
+      </div>
+      <MapContainer center={defaultMACenter} zoom={13} className="h-screen w-full">
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        <MarkerClusterGroup chunkedLoading>
+          {properties?.map((property: PropertyListItem) => (
+            <Marker key={property.id} position={[property.lat, property.lon]}>
+              <Popup maxWidth={280} maxHeight={320}>
+                <UnitPopup propertyId={property.id} />
+              </Popup>
+            </Marker>
+          ))}
+        </MarkerClusterGroup>
+        <CenterCoordinates />
+        <RecenterOnLocate center={userLocation} />
+        <ViewportUpdater onBoundsChange={setBoundingBox} />
+      </MapContainer>
+    </div>
   );
 };
 
