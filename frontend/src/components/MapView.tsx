@@ -17,6 +17,7 @@ const MapView = () => {
   const defaultMACenter: [number, number] = [42.37, -71.95]; // Use the MA center point as default center of the map if the user refuses to share location
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null); // Used for locating the initial center of the map
   const [properties, setProperties] = useState<PropertyListItem[] | null>([]);
+  const [totalMatchedProperties, setTotalMatchedProperties] = useState<number>(0);
   const [boundingBox, setBoundingBox] = useState<BoundingBox | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -35,7 +36,10 @@ const MapView = () => {
 
       try {
         const data = await fetchPropertiesList(boundingBox, searchQuery);
-        setProperties(data);
+        if (data) {
+          setTotalMatchedProperties(data.total);
+          setProperties(data.results);
+        }
       } catch (error) {
         console.error("Error fetching properties:", error);
       }
@@ -46,9 +50,19 @@ const MapView = () => {
 
   return (
     <div className="relative h-screen w-full">
+      {/* Search Bar */}
       <div className="absolute top-4 left-1/2 -translate-x-1/2 z-1000">
         <SearchBar onQueryChange={setSearchQuery} />
       </div>
+
+      {/* Banner that shows only when results were truncated */}
+      {properties && totalMatchedProperties > properties.length && (
+        <div className="absolute top-4 right-4 z-1000 rounded bg-white px-3 py-1.5 text-xs text-gray-600 shadow">
+          Showing {properties.length} out of {totalMatchedProperties} results
+        </div>
+      )}
+
+      {/* Actual Map View */}
       <MapContainer center={defaultMACenter} zoom={13} className="h-screen w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

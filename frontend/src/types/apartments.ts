@@ -25,6 +25,11 @@ interface PropertyDetail {
   units: Unit[];
 }
 
+interface PropertiesResponse {
+  total: number;
+  results: PropertyListItem[]
+}
+
 interface BoundingBox {
   minLat: number;
   maxLat: number;
@@ -32,4 +37,4 @@ interface BoundingBox {
   maxLon: number;
 }
 
-export type { Unit, PropertyListItem, PropertyDetail, BoundingBox };
+export type { Unit, PropertyListItem, PropertyDetail, PropertiesResponse, BoundingBox };

@@ -1,8 +1,8 @@
-import type { PropertyListItem, PropertyDetail, BoundingBox } from "../types/apartments";
+import type { PropertiesResponse, PropertyDetail, BoundingBox } from "../types/apartments";
 
 const URL = "http://localhost:8000/api/properties/";
 
-async function fetchPropertiesList(boundingBox: BoundingBox, search?: string): Promise<PropertyListItem[] | null> {
+async function fetchPropertiesList(boundingBox: BoundingBox, search?: string): Promise<PropertiesResponse | null> {
   const { minLat, maxLat, minLon, maxLon } = boundingBox;
   const params = new URLSearchParams({
     min_lat: String(minLat),
