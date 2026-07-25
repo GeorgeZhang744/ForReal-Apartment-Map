@@ -29,4 +29,9 @@ class PropertyViewSet(viewsets.ReadOnlyModelViewSet):
     if search:
       queryset = queryset.filter(Q(city__icontains=search) | Q(address__icontains=search) | Q(zip_code__icontains=search))
 
+    queryset = queryset.order_by('id')
+
+    if self.action == "list":
+      queryset = queryset[:500]
+
     return queryset
