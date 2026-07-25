@@ -1,9 +1,9 @@
 from django.shortcuts import render
 from django.db.models import Q
-from apartments.models import Property, Unit
 from rest_framework import viewsets
 from rest_framework.response import Response
 
+from apartments.models import Property, Unit
 from apartments.serializers import PropertyListSerializer, PropertyDetailSerializer
 
 # Cap on how many properties a single list request can return

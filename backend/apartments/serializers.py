@@ -1,5 +1,6 @@
-from apartments.models import Property, Unit
 from rest_framework import serializers
+
+from apartments.models import Property, Unit
 
 class UnitSerializer(serializers.ModelSerializer):
     class Meta:
